@@ -1,59 +1,283 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Virac Scholarship Management System (VSMS)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Project Description
 
-## About Laravel
+The Virac Scholarship Management System is a web-based Laravel application designed to organize scholarship records and support scholarship administration in the Municipality of Virac, Catanduanes. It provides a centralized workspace where student applicants can submit applications and supporting documents, scholarship staff can review requirements, evaluators can record assessments, and authorized personnel can maintain programs, beneficiaries, and reports.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+The system aims to reduce manual recordkeeping, improve tracking of application progress, and restrict access according to user responsibilities. Final scholarship eligibility and approval remain subject to the responsible authority.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Developers
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Christel Rose David
+- Danica Habana
+- Kristine Tanael
+- Emma Joy Teope
 
-## Learning Laravel
+**Course:** CC106  
+**Program/Year/Block:** BSIS-3C
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Features
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- User registration, login, logout and authenticated routes.
+- Role-based access for System Administrator, Scholarship Staff, Student Applicant, Evaluator and Municipal Official.
+- Dashboard with application and beneficiary counts appropriate to the user's role.
+- Create, read, update and delete scholarship programs, scholarship applications, assessment records, beneficiary records and user accounts, subject to role and record-status restrictions.
+- Student profile creation and updating.
+- Application submission for active scholarship programs and tracking of application status.
+- Document review with review remarks and status updates.
+- Supporting document upload, authorized download and removal (PDF, JPG, JPEG or PNG; up to five files per submission, 5 MB each).
+- Beneficiary records linked to applications marked Approved.
+- Printable program-level reports of application and beneficiary counts.
+- Activity logs for record changes and document-review updates.
+- Record pagination, search of visible rows, validation and deletion restrictions for related records.
 
-## Laravel Sponsors
+## Requirements
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- PHP 8.4.1 or newer within PHP 8.x. Although `composer.json` declares PHP `^8.2`, the committed `composer.lock` includes Symfony packages requiring at least PHP 8.4.1. Use a compatible PHP executable when running Composer and Artisan.
+- Composer 2.
+- Laravel 12 (version 12.74.0 in the supplied Composer lockfile).
+- MySQL with a local database service such as XAMPP's database service, or a compatible MySQL installation.
+- PHP extensions required by Composer, including PDO, `pdo_mysql`, mbstring, OpenSSL, fileinfo, DOM, XML and XMLWriter. Enable `pdo_sqlite` for the included test configuration. Run `composer check-platform-reqs` after installation to check all dependency requirements.
+- Git.
+- Optional: Node.js 22.12+ (22.x) and npm for the included Vite 7 frontend tooling. The scholarship, login and registration views currently use inline assets and do not require a Vite build.
+- Laravel Herd or XAMPP is optional, provided the PHP version and extensions meet the requirements. XAMPP's PHP version may differ from the PHP executable on your PATH.
 
-### Premium Partners
+## Local Installation
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 1. Clone the repository
 
-## Contributing
+```bash
+git clone https://github.com/Vincentacrm/CC106-BSIS3C-ViracScholarshipManagementSystem.git
+cd CC106-BSIS3C-ViracScholarshipManagementSystem
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+The URL above is the intended public repository for CC106 submission. Use it after the existing repository has been renamed to match.
 
-## Code of Conduct
+### 2. Install PHP dependencies
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Run the following commands in the project root (the folder containing `artisan` and `composer.json`):
 
-## Security Vulnerabilities
+```bash
+php -v
+composer install
+composer check-platform-reqs
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Do not use `--ignore-platform-reqs` to bypass incompatible PHP versions or missing extensions. The `vendor` directory is generated by Composer and is not included in the public repository.
 
-## License
+### 3. Create the environment configuration
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Windows Command Prompt:
+
+```cmd
+copy .env.example .env
+```
+
+macOS/Linux:
+
+```bash
+cp .env.example .env
+```
+
+Generate the application key:
+
+```bash
+php artisan key:generate
+```
+
+### 4. Configure the database
+
+Start MySQL. Using phpMyAdmin (if available) or another MySQL client, create an empty database named `vsms_db`. For example, run:
+
+```sql
+CREATE DATABASE vsms_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+Edit the corresponding existing settings in `.env` to use MySQL instead of the example file's default SQLite configuration. Uncomment or add the DB settings as needed:
+
+```dotenv
+APP_NAME="Virac Scholarship Management System"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=vsms_db
+DB_USERNAME=root
+DB_PASSWORD=
+
+SESSION_DRIVER=database
+CACHE_STORE=database
+QUEUE_CONNECTION=database
+FILESYSTEM_DISK=local
+```
+
+Keep the generated `APP_KEY` unchanged. The empty password is an example for local development only. Use your own MySQL username, password and port. Do not commit `.env` or share real credentials. `APP_DEBUG=true` is for local development only.
+
+### 5. Initialize the database
+
+The project uses Laravel migrations to create its database schema. No SQL dump or existing SQLite database is required.
+
+```bash
+php artisan config:clear
+php artisan migrate
+php artisan migrate:status
+```
+
+The included migrations create user accounts, roles, cache, jobs, student profiles, scholarship programs, applications, documents, assessments, beneficiaries and activity logs.
+
+The bundled seeder is optional; it creates one ordinary test user (`test@example.com`, password `password`), not an administrator. It is not needed if you follow the registration procedure below. On a clean database only, you may run `php artisan db:seed` if that extra local test user is desired.
+
+### 6. Frontend assets (optional)
+
+The current VSMS interface uses inline CSS and JavaScript, so no npm installation is needed to run its implemented screens. If you want to build the included Laravel/Vite assets, run:
+
+```bash
+npm install
+npm run build
+```
+
+The supplied ZIP does not contain `package-lock.json`; `npm install` will generate one. If npm tooling is used, commit the generated lockfile for reproducible installs. Do not commit `node_modules` or generated build files.
+
+### 7. Document storage
+
+Uploaded scholarship documents are saved to the private local disk under `storage/app/private/scholarship-documents`. Authorized users download them through controller routes. A public storage link is not required for this application. Ensure Laravel can write to `storage` and `bootstrap/cache`.
+
+For testing file uploads, configure PHP's `upload_max_filesize` to at least 5M and `post_max_size` sufficiently high for five files plus request overhead (for example, 32M). Restart the PHP server after changing `php.ini`.
+
+### 8. Run the application
+
+```bash
+php artisan serve
+```
+
+Open <http://127.0.0.1:8000> in a browser. Keep the terminal running and MySQL started. For Laravel Herd, use the assigned site URL instead and set `APP_URL` accordingly.
+
+## Test Accounts
+
+All account examples below are synthetic and for a fresh local evaluation database only. Do not use these example passwords on a live server.
+
+### Create the first System Administrator
+
+1. Open <http://127.0.0.1:8000/register>.
+2. Register with the following local-only details:
+   - Name: Demo Administrator
+   - Email: `admin@example.test`
+   - Password and confirmation: `DemoAdmin123!`
+3. Public registration always assigns the Student Applicant role. Log out after registration.
+4. In a second terminal opened at the project root, run:
+
+```bash
+php artisan tinker
+```
+
+At the interactive Tinker prompt, enter:
+
+```php
+\App\Models\User::where('email', 'admin@example.test')->firstOrFail()->forceFill(['role' => 'System Administrator'])->save();
+```
+
+A `true` result indicates the update succeeded. Type `exit` to leave Tinker. Using `forceFill` is intentional because `role` is not in the User model's mass-assignment allowlist.
+
+5. Log in again with `admin@example.test` and `DemoAdmin123!`. The administrator dashboard and User Management menu should be available.
+
+### Create other roles
+
+As the administrator, open **User Management**, enter the name, email, role and password, then select **Create record**. Use the following example accounts if all roles are being evaluated:
+
+| Name | Email | Role | Local test password |
+| --- | --- | --- | --- |
+| Demo Staff | staff@example.test | Scholarship Staff | DemoStaff123! |
+| Demo Student | student@example.test | Student Applicant | DemoStudent123! |
+| Demo Evaluator | evaluator@example.test | Evaluator | DemoEval123! |
+| Demo Official | official@example.test | Municipal Official | DemoOfficial123! |
+
+Alternatively, students can create their own Student Applicant accounts through public registration. Privileged roles must be assigned by the administrator; public registration cannot select privileged roles. These accounts do not exist until the evaluator creates them as instructed.
+
+## Screenshots
+
+**Before final submission:** capture actual screenshots from the running application using synthetic records only. Save and commit them at the following paths. The source ZIP did not contain screenshots; the image references below should be used after the corresponding files are added.
+
+- `docs/screenshots/login.png` — Login page
+- `docs/screenshots/dashboard.png` — Administrator dashboard
+- `docs/screenshots/programs.png` — Scholarship Programs module
+- `docs/screenshots/applications.png` — Scholarship Applications module
+- `docs/screenshots/review.png` — Document Review module
+
+<!-- Remove this comment after adding the real screenshots, and uncomment the image references below.
+![Login page](docs/screenshots/login.png)
+![Administrator dashboard](docs/screenshots/dashboard.png)
+![Scholarship Programs](docs/screenshots/programs.png)
+![Scholarship Applications](docs/screenshots/applications.png)
+![Document Review](docs/screenshots/review.png)
+-->
+
+## Troubleshooting
+
+| Problem | Solution |
+| --- | --- |
+| Missing `vendor/autoload.php` | Run `composer install` in the project root. |
+| Composer reports incompatible PHP | Use PHP 8.4.1 or newer within PHP 8.x and check `php -v`. |
+| Missing `AppServiceProvider.php` | Confirm you cloned the complete repository and that `app/Providers/AppServiceProvider.php` exists. Then run `composer dump-autoload`. |
+| No application encryption key | Create `.env` and run `php artisan key:generate`. |
+| Database connection refused | Start MySQL and verify the host and port. |
+| Access denied for database user | Check the database username and password. |
+| Unknown database | Create the empty database named in `.env`. |
+| Could not find driver | Enable the `pdo_mysql` PHP extension (and `pdo_sqlite` for tests). |
+| Table not found | Run `php artisan migrate` using the correct database configuration. |
+| Vite manifest not found | If using a Vite-based view, run `npm install` and `npm run build`. |
+| Administrator menus not visible | Confirm the account's role is exactly `System Administrator`, then log out and back in. |
+| Configuration changes not applied | Run `php artisan config:clear`. |
+| Upload fails | Check file format, size, count, PHP upload limits and storage permissions. |
+| Cannot delete a record | Remove dependent records through the applicable module first. |
+| Internal server error | Inspect `storage/logs/laravel.log` locally; do not publish sensitive log contents. |
+
+## Verification
+
+After installation, perform these checks with synthetic data on the local database:
+
+1. Confirm a logged-out user is redirected to login when accessing protected pages.
+2. Register a student and create the administrator using the procedure above.
+3. As administrator, create an Active scholarship program, view it in the listing, and edit its name or description. Create and delete a separate unused test program to verify deletion.
+4. As a student, save a profile and submit an application to the active program. Upload a dummy PDF or image, view the application, edit it while it is Submitted, and remove a test attachment. Create and delete a separate Submitted application without dependent records.
+5. As scholarship staff or administrator, review the application, save remarks and update its status.
+6. As evaluator, create, view, edit and delete a test assessment owned by the evaluator.
+7. As administrator or scholarship staff, mark a test application Approved based on the simulated outcome, create its beneficiary record, then verify beneficiary update and deletion.
+8. As municipal official, view beneficiaries and print the reports. Confirm administrative pages are restricted.
+9. As administrator, verify user management, activity logs, and required-field and duplicate-email validation.
+10. Confirm students cannot view other students' applications and cannot directly access administrative modules.
+
+Run the included automated tests:
+
+```bash
+php artisan test
+```
+
+The included suite has five feature tests covering guest redirects and access to login/registration, plus one basic unit test. It uses SQLite in memory; enable `pdo_sqlite` along with the other required PHP extensions. The suite is not a substitute for manually testing CRUD, role permissions and the full scholarship workflow.
+
+## Known Limitations
+
+- The application is a record-management and review system; it does not automate final eligibility decisions or scholarship disbursement.
+- The built-in search filters only the currently visible rows, not every page of records.
+- Public registration creates student accounts only; the initial administrator must be prepared using the documented local setup procedure.
+- Supporting documents are private and must not be included in the public source repository.
+- Foreign-key constraints may prevent deleting records with dependent records; activity logs can also prevent deleting users with recorded activity.
+- The included automated tests cover basic access only, not full CRUD or the complete workflow.
+
+## Acknowledgments
+
+- Laravel framework — https://laravel.com/ (MIT license).
+- PHP — https://www.php.net/ (PHP License).
+- Composer — https://getcomposer.org/ (MIT license).
+- MySQL — https://www.mysql.com/ (database platform).
+- Vite — https://vite.dev/ and Tailwind CSS — https://tailwindcss.com/ (MIT-licensed tooling included in the project).
+
+Add credits for any additional templates, external assets or contributors actually used during development.
