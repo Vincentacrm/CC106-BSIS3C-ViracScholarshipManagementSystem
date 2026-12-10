@@ -280,4 +280,3 @@ The included suite has five feature tests covering guest redirects and access to
 - MySQL — https://www.mysql.com/ (database platform).
 - Vite — https://vite.dev/ and Tailwind CSS — https://tailwindcss.com/ (MIT-licensed tooling included in the project).
 
-Add credits for any additional templates, external assets or contributors actually used during development.
